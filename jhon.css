@@ -1,0 +1,781 @@
+/* ==========================================================================
+   1. VARIABLES DE DISEÑO (Estilo Kayak & Soporte Modo Oscuro)
+   ========================================================================== */
+:root {
+    --primary-orange: #FF690F;
+    --primary-orange-hover: #E05600;
+    --bg-main: #F4F6F8;
+    --bg-card: #FFFFFF;
+    --text-main: #192024;
+    --text-muted: #687176;
+    --border-color: #E0E3E5;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    --radius: 8px;
+    --transition: all 0.3s ease;
+}
+
+[data-theme="dark"] {
+    --bg-main: #0B1114;
+    --bg-card: #192024;
+    --text-main: #F4F6F8;
+    --text-muted: #A1A9AE;
+    --border-color: #313B41;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* ==========================================================================
+   2. ESTILOS GENERALES Y RESET
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    transition: var(--transition);
+    line-height: 1.5;
+}
+
+/* Clases de utilidad */
+.text-orange { color: var(--primary-orange); }
+.hidden { display: none !important; }
+.full-width { grid-column: 1 / -1; }
+
+/* ==========================================================================
+   3. NAVBAR
+   ========================================================================== */
+.navbar {
+    background-color: var(--bg-card);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.logo-text {
+    font-size: 1.5rem;
+    color: var(--text-main);
+    letter-spacing: -0.5px;
+}
+
+.logo-bold {
+    font-weight: 800;
+    color: var(--text-main);
+}
+
+.logo-badge {
+    background-color: var(--primary-orange);
+    color: #FFFFFF;
+    font-size: 0.75rem;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 4px;
+    vertical-align: super;
+}
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.welcome-text {
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+/* Botones universales */
+.btn-icon {
+    background: none;
+    border: none;
+    font-size: 1.25rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: var(--transition);
+}
+
+.btn-icon:hover {
+    background-color: var(--bg-main);
+    color: var(--primary-orange);
+}
+
+/* ==========================================================================
+   4. MODAL DE REGISTRO (Estilo Pop-up elegante)
+   ========================================================================== */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.modal.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-content {
+    background-color: var(--bg-card);
+    padding: 2.5rem;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 450px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+.modal-content h2 {
+    margin-bottom: 0.5rem;
+    font-size: 1.75rem;
+}
+
+.modal-content p {
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+}
+
+.form-group {
+    text-align: left;
+    margin-bottom: 1.25rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--text-muted);
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary-orange);
+    box-shadow: 0 0 0 3px rgba(255, 105, 15, 0.15);
+}
+
+.btn-primary {
+    width: 100%;
+    background-color: var(--primary-orange);
+    color: white;
+    border: none;
+    padding: 0.85rem;
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: var(--transition);
+    margin-top: 1rem;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-orange-hover);
+}
+
+/* ==========================================================================
+   5. HERO SEARCH (El buscador central de Kayak)
+   ========================================================================== */
+.hero-search {
+    text-align: center;
+    padding: 4rem 1.5rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.hero-search h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 0.5rem;
+}
+
+.hero-search p {
+    color: var(--text-muted);
+    font-size: 1.15rem;
+    margin-bottom: 2.5rem;
+}
+
+.search-box {
+    display: flex;
+    background-color: var(--bg-card);
+    padding: 0.5rem;
+    border-radius: 30px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    border: 1px solid var(--border-color);
+}
+
+.search-input-wrapper {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    padding-left: 1.5rem;
+}
+
+.search-icon {
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    margin-right: 0.75rem;
+}
+
+.search-box input {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-size: 1.1rem;
+    color: var(--text-main);
+    padding: 0.5rem 0;
+}
+
+.search-box input:focus {
+    outline: none;
+}
+
+.btn-search {
+    background-color: var(--primary-orange);
+    color: white;
+    border: none;
+    padding: 0.85rem 2rem;
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-search:hover {
+    background-color: var(--primary-orange-hover);
+}
+
+/* ==========================================================================
+   6. DASHBOARD STATS
+   ========================================================================== */
+.main-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem 4rem 1.5rem;
+}
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    box-shadow: var(--shadow);
+}
+
+.stat-card i {
+    font-size: 2rem;
+    color: var(--text-muted);
+}
+
+.stat-number {
+    display: block;
+    font-size: 1.75rem;
+    font-weight: 800;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   7. TARJETAS DE RESULTADOS (Grid Modular)
+   ========================================================================== */
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    box-shadow: var(--shadow);
+}
+
+.card h2 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+}
+
+.card-header h2 { margin-bottom: 0; }
+
+.btn-fav {
+    background: none;
+    border: none;
+    font-size: 1.35rem;
+    color: var(--primary-orange);
+    cursor: pointer;
+    padding: 0.25rem;
+    transition: var(--transition);
+}
+
+.btn-fav:hover {
+    transform: scale(1.15);
+}
+
+/* Lista de Información */
+.info-list {
+    list-style: none;
+}
+
+.info-list li {
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.95rem;
+}
+
+.info-list li:last-child {
+    border-bottom: none;
+}
+
+.info-list i {
+    color: var(--text-muted);
+    margin-right: 4px;
+}
+
+/* Modificaciones específicas: Ficha de País */
+.flag-img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 1rem;
+}
+
+/* Modificaciones específicas: Clima */
+.weather-badge {
+    text-align: center;
+    padding: 1.5rem;
+    background-color: var(--bg-main);
+    border-radius: var(--radius);
+    margin-bottom: 1.25rem;
+}
+
+.temp-display {
+    display: block;
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--text-main);
+    line-height: 1;
+}
+
+.status-display {
+    display: block;
+    color: var(--primary-orange);
+    font-weight: 700;
+    margin-top: 0.5rem;
+    text-transform: capitalize;
+}
+
+/* Modificaciones específicas: Conversor */
+.subtitle {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: -1rem;
+    margin-bottom: 1.5rem;
+}
+
+.converter-box {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.input-currency-group {
+    display: flex;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.input-currency-group input {
+    flex: 1;
+    padding: 0.75rem;
+    border: none;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.input-currency-group select {
+    padding: 0.75rem;
+    border: none;
+    background-color: var(--border-color);
+    color: var(--text-main);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.converter-arrow {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 1.2rem;
+}
+
+.currency-result {
+    background-color: var(--bg-main);
+    padding: 1rem;
+    border-radius: var(--radius);
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 800;
+    border: 1px dashed var(--border-color);
+}
+
+.currency-result span:last-child {
+    font-size: 1rem;
+    color: var(--primary-orange);
+    margin-left: 4px;
+}
+
+/* ==========================================================================
+   8. REJILLA DE ATRACCIONES TURÍSTICAS
+   ========================================================================== */
+.attractions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem;
+    margin-top: 1rem;
+}
+
+.attraction-card {
+    background-color: var(--bg-main);
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.attraction-img-wrapper {
+    position: relative;
+    height: 140px;
+}
+
+.attraction-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.btn-fav-attraction {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background-color: rgba(255, 255, 255, 0.9);
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--primary-orange);
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    transition: var(--transition);
+}
+
+.btn-fav-attraction:hover {
+    transform: scale(1.1);
+}
+
+.attraction-info {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.attraction-category {
+    font-size: 0.70rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--primary-orange);
+    letter-spacing: 0.5px;
+    margin-bottom: 0.25rem;
+}
+
+.attraction-info h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--text-main);
+}
+
+.attraction-info p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* ==========================================================================
+   9. SECCIÓN DE ALMACENAMIENTO (Historial y Favoritos Inferiores)
+   ========================================================================== */
+.storage-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+}
+
+.storage-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+}
+
+.storage-card h3 {
+    font-size: 1.15rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 2px solid var(--bg-main);
+    padding-bottom: 0.5rem;
+}
+
+.favorites-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+.fav-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0.75rem;
+    background-color: var(--bg-main);
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+}
+
+.fav-item-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.fav-item-flag {
+    width: 35px;
+    height: 22px;
+    object-fit: cover;
+    border-radius: 2px;
+}
+
+.btn-delete {
+    background: none;
+    border: none;
+    color: #E74C3C;
+    cursor: pointer;
+    padding: 0.25rem;
+    transition: var(--transition);
+}
+
+.btn-delete:hover {
+    color: #C0392B;
+}
+
+.empty-text {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    text-align: center;
+    padding: 2rem 0;
+}
+
+/* Historial en Tabla */
+.table-wrapper {
+    overflow-x: auto;
+    max-height: 250px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+th, td {
+    padding: 0.75rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+th {
+    font-weight: 700;
+    color: var(--text-muted);
+    background-color: var(--bg-main);
+    position: sticky;
+    top: 0;
+}
+
+/* ==========================================================================
+   10. ANIMACIÓN LOADER DE CARGA
+   ========================================================================== */
+.loader {
+    text-align: center;
+    padding: 3rem;
+}
+
+.spinner {
+    width: 45px;
+    height: 45px;
+    border: 4px solid var(--border-color);
+    border-top: 4px solid var(--primary-orange);
+    border-radius: 50%;
+    margin: 0 auto 1rem auto;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   11. FOOTER
+   ========================================================================== */
+.main-footer {
+    text-align: center;
+    padding: 2rem;
+    background-color: var(--bg-card);
+    border-top: 1px solid var(--border-color);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-top: 4rem;
+}
+
+/* ==========================================================================
+   12. RESPONSIVE DESIGN (Media Queries)
+   ========================================================================== */
+@media (max-width: 992px) {
+    .results-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .results-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .hero-search h1 {
+        font-size: 2rem;
+    }
+    
+    .search-box {
+        flex-direction: column;
+        border-radius: var(--radius);
+        padding: 0.75rem;
+        gap: 0.75rem;
+    }
+    
+    .search-input-wrapper {
+        padding-left: 0.5rem;
+    }
+    
+    .btn-search {
+        border-radius: var(--radius);
+        width: 100%;
+    }
+    
+    .navbar {
+        padding: 1rem;
+    }
+}
+
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.65); /* Fondo oscuro semitransparente */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+    
+    /* CONTROL DE VISIBILIDAD DE SEGURIDAD */
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    visibility: hidden; 
+}
+
+
+.modal.active {
+    opacity: 1;
+    pointer-events: auto;
+    visibility: visible;
+}

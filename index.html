@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Planner Pro</title>
+    <link rel="stylesheet" href="jhon.css">
+    <script src="jhon.js" defer></script>
+</head>
+<body>
+
+    <div id="register-modal" class="modal active">
+        <div class="modal-content">
+            <h2><i class="fa-solid fa-passport text-orange"></i> Registro del Viajero</h2>
+            <p>Introduce tus datos para empezar a planificar tu próxima aventura.</p>
+            
+            <form id="register-form" novalidate>
+                <div class="form-group">
+                    <label for="user-name">Nombre completo</label>
+                    <input type="text" id="user-name" placeholder="Ej. Carlos Pérez">
+                </div>
+                <div class="form-group">
+                    <label for="user-email">Correo electrónico</label>
+                    <input type="email" id="user-email" placeholder="carlos@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="user-country">País de residencia</label>
+                    <input type="text" id="user-country" placeholder="Ej. Colombia">
+                </div>
+                <button type="submit" id="btn-submit-register" class="btn-primary">Comenzar a explorar</button>
+            </form>
+        </div>
+    </div>
+
+    <header class="navbar">
+        <div class="navbar-logo">
+            <span class="logo-text">travel<span class="logo-bold">planner</span><span class="logo-badge">PRO</span></span>
+        </div>
+        <nav class="navbar-actions">
+            <span id="welcome-message" class="welcome-text"></span>
+            <button id="theme-toggle" class="btn-icon">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </nav>
+    </header>
+
+    <main class="main-container">
+
+        <section class="dashboard-stats">
+            <div class="stat-card">
+                <i class="fa-solid fa-earth-americas"></i>
+                <div>
+                    <span class="stat-number" id="stat-countries">0</span>
+                    <span class="stat-label">Países consultados</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fa-solid fa-heart text-orange"></i>
+                <div>
+                    <span class="stat-number" id="stat-fav-countries">0</span>
+                    <span class="stat-label">Destinos favoritos</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fa-solid fa-star text-orange"></i>
+                <div>
+                    <span class="stat-number" id="stat-fav-places">0</span>
+                    <span class="stat-label">Atracciones favoritas</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="hero-search">
+            <h1>¿A dónde quieres viajar?</h1>
+            <p>Busca cualquier país y centraliza tu clima, moneda y atracciones en un solo lugar.</p>
+            
+            <form id="search-form" class="search-box">
+                <div class="search-input-wrapper">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="search-input" placeholder="Ej. Japón, Francia, Colombia...">
+                </div>
+                <button type="submit" class="btn-search">Buscar destino</button>
+            </form>
+        </section>
+
+        <div id="loader" class="loader hidden">
+            <div class="spinner"></div>
+            <p>Buscando las mejores ofertas de datos para ti...</p>
+        </div>
+
+        <div id="results-container" class="results-grid hidden">
+            <section class="card country-card">
+                <div class="card-header">
+                    <h2 id="country-name">País</h2>
+                    <button id="fav-country-btn" class="btn-fav">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                </div>
+                <div class="country-body">
+                    <img id="country-flag" src="" alt="Bandera" class="flag-img">
+                    <ul class="info-list">
+                        <li><strong>Capital:</strong> <span id="country-capital">-</span></li>
+                        <li><strong>Región:</strong> <span id="country-region">-</span></li>
+                        <li><strong>Subregión:</strong> <span id="country-subregion">-</span></li>
+                        <li><strong>Moneda:</strong> <span id="country-currency">-</span></li>
+                        <li><strong>Idioma:</strong> <span id="country-language">-</span></li>
+                        <li><strong>Población:</strong> <span id="country-population">-</span></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="card weather-card">
+                <h2><i class="fa-solid fa-cloud-sun"></i> Clima Actual</h2>
+                <div class="weather-badge">
+                    <span id="weather-temp" class="temp-display">--°C</span>
+                    <span id="weather-status" class="status-display">--</span>
+                </div>
+                <ul class="info-list">
+                    <li><strong>Humedad:</strong> <span id="weather-humidity">-%</span></li>
+                    <li><strong>Viento:</strong> <span id="weather-wind">-- km/h</span></li>
+                </ul>
+            </section>
+
+            <section class="card currency-card">
+                <h2><i class="fa-solid fa-calculator"></i> Conversor</h2>
+                <div class="converter-box">
+                    <div class="input-currency-group">
+                        <input type="number" id="currency-amount" value="100">
+                        <select id="currency-source">
+                            <option value="USD">USD</option>
+                            <option value="EUR">EUR</option>
+                            <option value="COP">COP</option>
+                            <option value="GBP">GBP</option>
+                        </select>
+                    </div>
+                    <div class="currency-result">
+                        <span id="converted-amount">0.00</span>
+                        <span id="target-currency-code">---</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <section class="storage-section">
+            <div class="storage-card">
+                <h3>Mis Destinos Favoritos</h3>
+                <div id="fav-countries-list" class="favorites-list">
+                    <p class="empty-text">No has guardado destinos favoritos aún.</p>
+                </div>
+            </div>
+            <div class="storage-card">
+                <h3>Historial de Consultas</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Fecha y Hora</th>
+                                <th>País buscado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-table-body">
+                            <tr><td colspan="2" class="empty-text">Historial vacío</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 Travel Planner Pro.</p>
+    </footer>
+
+</body>
+</html>
